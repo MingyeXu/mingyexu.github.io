@@ -1,684 +1,453 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
-	<title>Mingye Xu (徐名业)</title>
-	<meta content="Mingye Xu, 徐名业, https://mingyexu.github.io/" name="keywords" />
-	<style media="screen" type="text/css">
-  html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, tt, var, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td {
-  border: 0pt none;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 100%;
-  font-style: inherit;
-  font-weight: inherit;
-  margin: 0pt;
-  outline-color: invert;
-  outline-style: none;
-  outline-width: 0pt;
-  padding: 0pt;
-  vertical-align: baseline;
-}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mingye Xu (徐名业) — Researcher at Tencent IEG</title>
+  <meta name="keywords" content="Mingye Xu, 徐名业, TTS, 3D Digital Human, 2D Image Generation, Tencent IEG, https://mingyexu.github.io/" />
+  <meta name="description" content="Mingye Xu (徐名业), researcher at Tencent IEG. Research on Text-to-Speech, 3D digital humans and 2D image generation." />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --accent: #7c3aed;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e6ecf5;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --shadow: 0 6px 24px rgba(30, 58, 138, .07);
+      --shadow-hover: 0 12px 32px rgba(37, 99, 235, .14);
+      --grad: linear-gradient(120deg, #1e40af 0%, #2563eb 45%, #7c3aed 100%);
+    }
 
-a {
-  color: #043d98;
-  text-decoration:none;
-}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-a:focus, a:hover {
-  color: #f09228;
-  text-decoration:none;
-}
+    html { scroll-behavior: smooth; }
 
-a.paper {
-  font-weight: bold;
-  font-size: 12pt;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-b.paper {
-  font-weight: bold;
-  font-size: 12pt;
-}
+    a { color: var(--primary); text-decoration: none; transition: color .18s ease; }
+    a:hover { color: var(--accent); }
+    strong, b { font-weight: 700; }
 
-* {
-  margin: 0pt;
-  padding: 0pt;
-}
+    /* ---------- Navigation ---------- */
+    #nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100vw - 1000px) / 2));
+      height: 60px;
+      background: rgba(23, 42, 92, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, .12);
+    }
+    #nav .brand {
+      font-weight: 800;
+      font-size: 17px;
+      color: #fff;
+      letter-spacing: .3px;
+    }
+    #nav .brand span { color: #93c5fd; }
+    #nav ol {
+      list-style: none;
+      display: flex;
+      gap: 6px;
+    }
+    #nav li a {
+      display: block;
+      color: rgba(255, 255, 255, .82);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    #nav li a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .12);
+    }
 
-body {
-  position: relative;
-  margin: 2em auto 2em auto;
-  width: 825px;
-  font-family: Open Sans Light, Helvetica, sans-serif;
-  font-size: 14px;
-  background: #F4F6F6;
-}
+    /* ---------- Layout ---------- */
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
 
-h2 {
-  font-family: Lato, Verdana, Helvetica, sans-serif;
-  font-size: 15pt;
-  font-weight: 700;
-}
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 40px 44px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--grad);
+    }
+    .hero-text { flex: 1; min-width: 0; }
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.25;
+      letter-spacing: -.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .hero h1 .cn { font-size: 26px; color: var(--muted); font-weight: 600; }
+    .hero .role {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .hero .edu {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+    .hero .edu a { font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #eaf1ff;
+      border: 1px solid #d7e5ff;
+      border-radius: 999px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--grad); box-shadow: 0 4px 14px rgba(37, 99, 235, .28); }
+    .btn-primary:hover { color: #fff; box-shadow: 0 6px 20px rgba(37, 99, 235, .38); }
+    .btn-ghost { color: var(--primary-dark); background: #f0f5ff; border: 1px solid #dbe7ff; }
+    .btn-ghost:hover { color: var(--primary-dark); background: #e5efff; }
+    .hero-photo {
+      flex: 0 0 200px;
+      width: 200px;
+      height: 236px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
 
-h3 {
-  font-family: Lato, Verdana, Helvetica, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-}
+    /* ---------- Section ---------- */
+    .section { margin-top: 46px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.3px;
+    }
+    .section-head .bar {
+      width: 42px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--grad);
+    }
+    .section-head .ext { margin-left: auto; font-size: 14px; font-weight: 600; }
 
-strong {
-  /* font-family: Lato, Verdana, Helvetica, sans-serif; */
-  /* font-size: 13px; */
-  font-weight:bold;
-}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
 
-ul { 
-  /* list-style: circle; */
-  list-style: disc;
-}
+    .bio { padding: 24px 28px; color: #334155; }
+    .bio b { color: var(--primary-dark); }
 
-img {
-  border: none;
-}
+    /* ---------- Publications ---------- */
+    .pub-card {
+      display: flex;
+      gap: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .pub-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cfe0ff;
+    }
+    .pub-img {
+      flex: 0 0 190px;
+      width: 190px;
+      min-height: 120px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pub-img img { width: 100%; height: auto; display: block; }
+    .pub-body { flex: 1; min-width: 0; }
+    .pub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .pub-authors { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    .pub-authors .me { color: var(--primary-dark); font-weight: 700; }
+    .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .venue {
+      display: inline-block;
+      padding: 3px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--grad);
+      border-radius: 999px;
+      letter-spacing: .2px;
+    }
+    .venue.accept { background: linear-gradient(120deg, #059669, #10b981); }
+    .pdf-link {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 8px;
+      background: #f0f5ff;
+      border: 1px solid #dbe7ff;
+    }
+    .pdf-link:hover { background: #e5efff; }
+    .pub-card.noimg .pub-body { flex: 1; }
 
-li {
-  padding-bottom: 0.5em;
-  margin-left: 1.4em;
-}
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer .map { min-height: 40px; }
 
-alert {
-  font-family: Arial, Helvetica, sans-serif;
-  /*font-size: 13px;*/
-  /* font-weight: bold; */
-  color: #FF0000;
-}
-
-em, i {
-	font-style:italic;
-}
-
-div.section {
-  clear: both;
-  /* margin-bottom: 1.2em; */
-  margin-top: 3em;
-  /* background: #F4F6F6; */
-  background: #FFFFFF;
-}
-
-div.spanner {
-  clear: both;
-}
-
-div.paper {
-  clear: both;
-  margin-top: 0.4em;
-  margin-bottom: 0.7em;
-  border: 0px solid #ddd;
-  background: #fff;
-  padding: 0.55em .8em .6em .8em;
-  border-top-right-radius:10px; 
-  border-top-left-radius:10px; 
-  border-bottom-left-radius:10px; 
-  border-bottom-right-radius:10px;
-  line-height: 140%;
-}
-div.paper2 {
-  clear: both;
-  margin-top: 0.4em;
-  margin-bottom: 0.7em;
-  border: 0px solid #ddd;
-  background: #fff;
-  padding: 0.55em .8em 0.6em .8em;
-  border-top-right-radius:10px; 
-  border-top-left-radius:10px; 
-  border-bottom-left-radius:10px; 
-  border-bottom-right-radius:10px;
-  line-height: 140%;
-}
-
-/* div.paper:hover { */
-    /* background: #FFFDEE; */
-    /* background-color: #242d36 ; */
-/* } */
-
-div.paper2:hover {
-    background: #FFFDEE;
-    /* background-color: #242d36 ; */
-}
-div.bio {
-  clear: both;
-  margin-top: 0.4em;
-  margin-bottom: 0.7em;
-  border: 0px solid #ddd;
-  background: #fff;
-  padding: 0.55em .8em 0.6em .7em;
-  border-top-right-radius:10px; 
-  border-top-left-radius:10px; 
-  border-bottom-left-radius:10px; 
-  border-bottom-right-radius:10px;
-  line-height: 135%;
-}
-
-div.res {
-  clear: both;
-  margin-top: 0.4em;
-  margin-bottom: 0.4em;
-  border: 0px solid #ddd;
-  background: #fff;
-  padding: 0.65em .8em 0.15em .8em;
-  border-top-right-radius:10px; 
-  border-top-left-radius:10px; 
-  border-bottom-left-radius:10px; 
-  border-bottom-right-radius:10px;
-  line-height: 130%;
-}
-
-div.award {
-  clear: both;
-  margin-top: 0.4em;
-  margin-bottom: 0.4em;
-  border: 0px solid #ddd;
-  background: #fff;
-  padding: 0.65em .8em 0.15em .8em;
-  border-top-right-radius:10px; 
-  border-top-left-radius:10px; 
-  border-bottom-left-radius:10px; 
-  border-bottom-right-radius:10px;
-  line-height: 130%;
-}
-
-div.paper div {
-  padding-left: 230px;
-}
-
-img.paper {
-  margin-bottom: 0.5em;
-  float: left;
-  width: 200px;
-}
-
-span.blurb {
-  font-style:italic;
-  display:block;
-  margin-top:0.75em;
-  margin-bottom:0.5em;
-}
-
-pre, code {
-  font-family: Open Sans Light, Helvetica, sans-serif;
-  font-size: 13px;
-  margin: 1em 0;
-  padding: 0;
-}
-
-    .bot {
-  font-size: 14%;
-}
-
-   .ptypej {
-    display: inline;
-    padding: .0em .2em .05em;
-    font-size: 85%;
-    font-weight: bold;
-    line-height: 1;
-  background-color: #5cb85c;
-    color: #FFFFFF;
-    text-align: center;
-    white-space: nowrap;
-    vertical-align: baseline;
-  margin-right: 6px;
-}
-   .ptypec {
-    display: inline;
-    padding: .0em .2em .05em;
-    font-size: 85%;
-    font-weight: bold;
-    line-height: 1;
-  background-color: #428bca;
-    color: #FFFFFF;
-    text-align: center;
-    white-space: nowrap;
-    vertical-align: baseline;
-  margin-right: 6px;
-}
-   .ptypep {
-    display: inline;
-    padding: .0em .2em .05em;
-    font-size: 85%;
-    font-weight: bold;
-    line-height: 1;
-  background-color: #6B6B6B;
-    color: #FFFFFF;
-    text-align: center;
-    white-space: nowrap;
-    vertical-align: baseline;
-  margin-right: 6px;
-}
-/* navigation */
-#nav {
-  /* font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans',*/
-       /* Corbel, Arial, Helvetica, sans-serif; */
-  /* font-family: Georgia, Helvetica, sans-serif; */
-  /* position: fixed; */
-  /* top: 50px; */
-  /* left: 860px; */
-  /* margin-left: 810px;     1060 */
-  /* width: 92px; */
-  /* font-size: 14px; */
-  list-style-type: none;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    background-color: rgb(20, 68, 106);
-    position: fixed;
-    top: 0;
-    width: 100%;
-    left: 0;
-    height: 3.8%;
-    font-size: 16px;
-    /* float: right */
-}
-
-#nav li {
-    /* margin-bottom: 1px; */
-    float: right;
-}
-ol {
-  list-style: none;
-}
-#nav a {
-    /* display: block;
-    padding: 6px 9px 7px;
-    color: #fff;
-    background-color: #455A64;
-    text-decoration: none; */
-    display: block;
-    color: white;
-    text-align: center;
-    padding: 11px 25px;
-    text-decoration: none;
-}
-
-#nav a:hover {
-    color: #ffde00;
-    /* background-color: #242d36 ; */
-}
-</style>
-
-<!-- <script type="text/javascript" src="./files/hidebib.js"></script> -->
-
-<link href="http://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      #nav { padding: 0 16px; }
+      #nav .brand { font-size: 15px; }
+      #nav li a { padding: 8px 10px; font-size: 13px; }
+      .wrap { padding: 24px 16px 44px; }
+      .hero { flex-direction: column-reverse; text-align: center; padding: 32px 24px; gap: 24px; }
+      .hero h1 { font-size: 27px; }
+      .hero h1 .cn { font-size: 21px; display: block; }
+      .tags, .hero-actions { justify-content: center; }
+      .hero-photo { flex-basis: 168px; width: 168px; height: 200px; }
+      .pub-card { gap: 16px; }
+      .pub-img { flex-basis: 120px; width: 120px; min-height: 90px; }
+      .pub-title { font-size: 15px; }
+      .footer { flex-direction: column; gap: 14px; text-align: center; }
+    }
+  </style>
 </head>
+<body>
 
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-</script>
+  <nav id="nav">
+    <div class="brand">Mingye <span>Xu</span></div>
+    <ol>
+      <li><a href="#home" title="Home">Home</a></li>
+      <li><a href="#pub" title="Publications">Publications</a></li>
+      <li><a href="mailto:xumingye1995@outlook.com" title="Contact">Contact</a></li>
+    </ol>
+  </nav>
 
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  <div class="wrap">
 
-  ga('create', 'UA-66888300-1', 'auto');
-  ga('send', 'pageview');
+    <!-- Home -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>Mingye Xu <span class="cn">（徐名业）</span></h1>
+        <div class="role">Researcher at Tencent IEG</div>
+        <div class="edu">Ph.D., <a href="https://www.ucas.ac.cn/" target="_blank" rel="noopener">University of Chinese Academy of Sciences (UCAS)</a></div>
+        <div class="tags">
+          <span class="tag">Text-to-Speech (TTS)</span>
+          <span class="tag">3D Digital Human</span>
+          <span class="tag">2D Image Generation</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:xumingye1995@outlook.com">✉ &nbsp;xumingye1995@outlook.com</a>
+          <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=TUGCPugAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Google Scholar ↗</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="mingyexu.png" alt="Mingye Xu" title="Mingye Xu (徐名业)" />
+      </div>
+    </section>
 
-</script>
+    <!-- About Me -->
+    <section class="section">
+      <div class="section-head">
+        <span class="bar"></span>
+        <h2>About Me</h2>
+      </div>
+      <div class="card bio">
+        I am a researcher at <b>Tencent IEG</b>, working on the research and development of models and applications for <b>Text-to-Speech (TTS)</b>, <b>3D digital humans</b>, and <b>2D image generation</b>. I completed my Ph.D. at the University of Chinese Academy of Sciences, advised by Prof. <a href="http://mmlab.siat.ac.cn/yuqiao" target="_blank" rel="noopener">Yu Qiao</a>, where my research focused on 3D vision and point cloud understanding at the <a href="http://mmlab.siat.ac.cn/team" target="_blank" rel="noopener">Multimedia Lab</a> (MMLAB), <a href="http://english.siat.cas.cn/" target="_blank" rel="noopener">Shenzhen Institute of Advanced Technology</a> (SIAT), Chinese Academy of Sciences.
+      </div>
+    </section>
 
-<!-- <script src="./files/main.js"></script> -->
+    <!-- Publications -->
+    <section class="section" id="pub">
+      <div class="section-head">
+        <span class="bar"></span>
+        <h2>Publications</h2>
+        <a class="ext" href="https://scholar.google.com/citations?user=TUGCPugAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
 
-<body style="background-color:#FFFFFF">
-  
-  <ol id="nav">
-    <li><a href="mailto:xumingye1995@outlook.com" title="Contact">Contact</a></li>
-    <li><a href="#pub" title="Papers">Papers</a></li>
-    <li><a href="#home" title="Home">Home</a></li>
-  </ol>
+      <article class="pub-card noimg">
+        <div class="pub-body">
+          <div class="pub-title">PATHOS-TTS: Path-Specific Causal Emotion Editing through Instruction Planning and Native Acoustic Conditioning</div>
+          <div class="pub-authors">Zixun Sun, Ruisi Ye, Zikai Huang, Zhou Zhao, <span class="me">Mingye Xu</span></div>
+          <div class="pub-meta"><span class="venue accept">AAAI 2027 · Accepted</span></div>
+        </div>
+      </article>
 
-<!-- Home section -->
-<a name="home"><br /><br /><br /></a>
-<div style="margin-bottom: 1em; margin-top: 0.2em; border: 1px solid #ddd; background-color: #fff; padding: 1em; height: 180px;">
-<div style="margin: 0px auto; width: 100%;">
-<img title="Mingye Xu (徐名业)" style="float: right; padding-right: 3em; height: 180px;" src="mingyexu.png" alt="Mingye Xu" />
-<div style="padding-left: 2em; vertical-align: top; height: 140px;"><span style="line-height: 200%; font-size: 24pt;">Mingye Xu （徐名业)</span><br />
-<span style="font-size: 16pt;line-height: 36px;"><strong>Researcher at Tencent IEG</strong></span><br />
-<span style="font-size: 12pt;line-height: 36px;">TTS, 3D Digital Human &amp; 2D Image Generation</span><br />
-<span style="font-size: 12pt;line-height: 36px;">Ph.D., <a href="https://www.ucas.ac.cn/">University of Chinese Academy of Sciences (UCAS)</a></span><br />
-<span style="font-size: 12pt;line-height: 36px;"><strong>Email: </strong><a href="mailto:xumingye1995@outlook.com">xumingye1995@outlook.com</a></span><br /> 
-</div>
-</div>
-</div>
-<!-- <div style="clear: both; background-color: #fff; margin-top: 1.5em; padding: .2em; padding-left: .3em;"> -->
+      <article class="pub-card noimg">
+        <div class="pub-body">
+          <div class="pub-title">Unifying Adversarial Multi-Deconfounded Learning Paradigm for Fake News Detection</div>
+          <div class="pub-authors">Zixun Sun, <span class="me">Mingye Xu</span>, Guanming Liang, Qi Liu</div>
+          <div class="pub-meta"><span class="venue">KDD 2025</span></div>
+        </div>
+      </article>
 
-<div style="clear: both;">
-<div class="section">
-<!-- <h2>(<a href='https://scholar.google.com/citations?user=kWADCMUAAAAJ&hl=zh-CN'>Google scholar</a>)</h2> -->
-<h2>About Me (<a href="https://scholar.google.com/citations?user=TUGCPugAAAAJ&hl=zh-CN">Google Scholar</a>)</h2>
-<div class="bio">
-I am a researcher at <b>Tencent IEG</b>, working on the research and development of models and applications for <b>Text-to-Speech (TTS)</b>, <b>3D digital humans</b>, and <b>2D image generation</b>. I completed my Ph.D. at the University of Chinese Academy of Sciences, advised by Prof. <a href="http://mmlab.siat.ac.cn/yuqiao">Yu Qiao</a>, where my research focused on 3D vision and point cloud understanding at the <a href='http://mmlab.siat.ac.cn/team'>Multimedia Lab</a> (MMLAB), <a href='http://english.siat.cas.cn/'>Shenzhen Institute of Advanced Technology</a> (SIAT), Chinese Academy of Sciences.
-</div>
-</div>
-</div>
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/TMM2024/cpnet.png" alt="CP-Net framework" /></div>
+        <div class="pub-body">
+          <div class="pub-title">CP-Net: Contour-Perturbed Reconstruction Network for Self-Supervised Point Cloud Learning</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>, Zhipeng Zhou, Hongbin Xu, Yu Qiao, Yali Wang</div>
+          <div class="pub-meta"><span class="venue">IEEE TMM 2024</span></div>
+        </div>
+      </article>
 
-<a name="pub"></a>
-<div style="clear: both;">
-<div class="section">
-<h2 id="confpapers">Publications</h2>
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/CVM2024/geometry_coding.png" alt="Geometry coding" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Towards Robustness and Generalization of Point Cloud Representation: A Geometry Coding Method and a Large-Scale Object-Level Dataset</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>, Zhipeng Zhou, Yali Wang, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">CVM 2024</span></div>
+        </div>
+      </article>
 
-<div class="paper">
-  <div>
-    <p><a><b>PATHOS-TTS: Path-Specific Causal Emotion Editing through Instruction Planning and Native Acoustic Conditioning</b></a><br />
-      Zixun Sun, Ruisi Ye, Zikai Huang, Zhou Zhao, <b>Mingye Xu</b>
-    </p>
-    AAAI 2027 (Accepted) <br />
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/TPAMI/cp3.png" alt="CP3" /></div>
+        <div class="pub-body">
+          <div class="pub-title">CP3: Unifying Point Cloud Completion by Pretrain-Prompt-Predict Paradigm</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>, Yali Wang, Yihao Liu, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">IEEE T-PAMI 2023</span><a class="pdf-link" href="https://arxiv.org/pdf/2207.05359" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/CVPR2023/mm3dscene.png" alt="MM-3DScene" /></div>
+        <div class="pub-body">
+          <div class="pub-title">MM-3DScene: 3D Scene Understanding by Customizing Masked Modeling with Informative-Preserved Reconstruction and Self-Distilled Consistency</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>, Mutian Xu, Tong He, Wanli Ouyang, Yali Wang, Xiaoguang Han, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">CVPR 2023</span><a class="pdf-link" href="https://arxiv.org/pdf/2212.09948" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/TII/FIG.png" alt="Dual-branch registration" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Dual-Branch Deep Point Cloud Registration Framework for Unconstrained Rotation</div>
+          <div class="pub-authors">Kexue Fu, Zhihao Li, <span class="me">Mingye Xu</span>, Xiaoyuan Luo, Manning Wang</div>
+          <div class="pub-meta"><span class="venue">IEEE TII 2022</span><a class="pdf-link" href="https://ieeexplore.ieee.org/abstract/document/9925640/" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/AAAI2021/aaai2021_IAF.png" alt="IAFNet" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Investigate Indistinguishable Points in Semantic Segmentation of 3D Point Cloud</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>*, Zhipeng Zhou*, Junhao Zhang, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">AAAI 2021</span><a class="pdf-link" href="https://arxiv.org/pdf/2103.10339" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/AAAI2021/aaai2021_GDA.png" alt="GDANet" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Learning Geometry-Disentangled Representation for Complementary Understanding of 3D Object Point Cloud</div>
+          <div class="pub-authors">Mutian Xu*, Junhao Zhang*, Zhipeng Zhou*, <span class="me">Mingye Xu</span>, Xiaojuan Qi, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">AAAI 2021</span><a class="pdf-link" href="https://www.aaai.org/AAAI21Papers/AAAI-2650.XuM.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/AAAI2020/909_figure1.png" alt="GSNet" /></div>
+        <div class="pub-body">
+          <div class="pub-title">Geometry Sharing Network for 3D Point Cloud Classification and Segmentation</div>
+          <div class="pub-authors"><span class="me">Mingye Xu</span>*, Zhipeng Zhou*, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">AAAI 2020</span><a class="pdf-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/6938/6792" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+
+      <article class="pub-card">
+        <div class="pub-img"><img src="papers/ECCV2018/eccv2018_spiderCNN.png" alt="SpiderCNN" /></div>
+        <div class="pub-body">
+          <div class="pub-title">SpiderCNN: Deep Learning on Point Sets with Parameterized Convolutional Filters</div>
+          <div class="pub-authors">Yifan Xu*, Tianqi Fan*, <span class="me">Mingye Xu</span>, Long Zeng, Yu Qiao</div>
+          <div class="pub-meta"><span class="venue">ECCV 2018</span><a class="pdf-link" href="https://openaccess.thecvf.com/content_ECCV_2018/papers/Yifan_Xu_SpiderCNN_Deep_Learning_ECCV_2018_paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div>Last updated on 9 December 2026 · © Mingye Xu</div>
+      <div class="map"><script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=298&t=n&d=pEgSAXmVQBDc2PgERkwX5TazARS5U3_jgXDpxs5Ds8M&co=17478f&cmo=36b7ff&cmn=ff4b4b"></script></div>
+    </footer>
+
   </div>
-  <div class="spanner"></div>
-</div>
-
-<div class="paper">
-  <div>
-    <p><a><b>Unifying Adversarial Multi-Deconfounded Learning Paradigm for Fake News Detection</b></a><br />
-      Zixun Sun, <b>Mingye Xu</b>, Guanming Liang, Qi Liu
-    </p>
-    Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (<b><font color="DarkRed">KDD</font></b>), 2025 <br />
-  </div>
-  <div class="spanner"></div>
-</div>
-
-<div class="paper"><img class="paper" src="papers/TMM2024/cpnet.png" />
-  <div>
-    <p><a><b>CP-Net: Contour-Perturbed Reconstruction Network for Self-Supervised Point Cloud Learning</b></a><br />
-      <b>Mingye Xu</b>, Zhipeng Zhou, Hongbin Xu, Yu Qiao, Yali Wang
-    </p>
-    IEEE Transactions on Multimedia (<b><font color="DarkRed">TMM</font></b>), 2024 <br />
-  </div>
-  <div class="spanner"></div>
-</div>
-
-<div class="paper"><img class="paper" src="papers/CVM2024/geometry_coding.png" />
-  <div>
-    <p><a><b>Towards Robustness and Generalization of Point Cloud Representation: A Geometry Coding Method and a Large-Scale Object-Level Dataset</b></a><br />
-      <b>Mingye Xu</b>, Zhipeng Zhou, Yali Wang, Yu Qiao
-    </p>
-    Computational Visual Media (<b><font color="DarkRed">CVM</font></b>), 2024 <br />
-  </div>
-  <div class="spanner"></div>
-</div>
-
-<div class="paper" id="T-PAMI"><img class="paper" src="papers/TPAMI/cp3.png" />
-  <div>
-    <p><a><b> CP3: Unifying Point Cloud Completion by Pretrain-Prompt-Predict Paradigm
-</b></a><br />
-	   <b>Mingye Xu</b>,  Yali Wang, Yihao Liu, Yu Qiao
-    </p> 
-IEEE transactions on pattern analysis and machine intelligence(<b><font color="DarkRed">T-PAMI</font></b>), 2023 <br />
-	    <a href='https://arxiv.org/pdf/2207.05359'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-		
-	
-	
-<div class="paper" id="CVPR2023"><img class="paper" src="papers/CVPR2023/mm3dscene.png" />
-  <div>
-    <p><a><b> MM-3DScene: 3D Scene Understanding by Customizing Masked Modeling with Informative-Preserved Reconstruction and Self-Distilled Consistency
-</b></a><br />
-	   <b>Mingye Xu</b>, Mutian Xu, Tong He, Wanli Ouyang, Yali Wang, Xiaoguang Han, Yu Qiao
-    </p> 
-Proceedings of the IEEE conference on computer vision and pattern recognition (<b><font color="DarkRed">CVPR</font></b>), 2023 <br />
-	    <a href='https://arxiv.org/pdf/2212.09948'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-	
-	
-	
-	
-<div class="paper" id="TII"><img class="paper" src="papers/TII/FIG.png" />
-  <div>
-    <p><a><b>Dual-Branch Deep Point Cloud Registration Framework for Unconstrained Rotation
-</b></a><br />
-	    Kexue Fu, Zhihao Li,<b> Mingye Xu</b>, Xiaoyuan Luo, Manning Wang
-    </p> IEEE Transactions on Industrial Informatics(<b><font color="DarkRed">TII</font></b>), 2022 <br />
-	    <a href='https://ieeexplore.ieee.org/abstract/document/9925640/'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-	
-	
-	
-	
-<div class="paper" id="AAAI2021_IAFNet"><img class="paper" src="papers/AAAI2021/aaai2021_IAF.png" />
-  <div>
-    <p><a><b>Investigate Indistinguishable Points in Semantic Segmentation of 3D Point Cloud
-</b></a><br />
-      <b>Mingye Xu</b>*, Zhipeng Zhou*, Junhao Zhang, and Yu Qiao
-    </p>Association for the Advancement of Artificial Intelligence(<b><font color="DarkRed">AAAI</font></b>), 2021 <br />
-	    <a href='https://arxiv.org/pdf/2103.10339'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-	
-	
-	
-<div class="paper" id="AAAI2021_GDANet"><img class="paper" src="papers/AAAI2021/aaai2021_GDA.png" />
-  <div>
-    <p><a><b>Learning Geometry-Disentangled Representation for Complementary Understanding of 3D Object Point Cloud
-</b></a><br />
-      Mutian Xu*, Junhao Zhang*, Zhipeng Zhou*,<b>Mingye Xu</b>, Xiaojuan Qi, and Yu Qiao
-    </p>Association for the Advancement of Artificial Intelligence(<b><font color="DarkRed">AAAI</font></b>), 2021 <br />
-	    <a href='https://www.aaai.org/AAAI21Papers/AAAI-2650.XuM.pdf'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-	
-	
-<div class="paper" id="AAAI2020_GSNet"><img class="paper" src="papers/AAAI2020/909_figure1.png" />
-  <div>
-    <p><a><b>Geometry Sharing Network for 3D Point Cloud Classification and Segmentation</b></a><br />
-      <b>Mingye Xu</b>*, Zhipeng Zhou*, and Yu Qiao
-    </p>Association for the Advancement of Artificial Intelligence(<b><font color="DarkRed">AAAI</font></b>), 2020 <br />
-	    <a href='https://ojs.aaai.org/index.php/AAAI/article/view/6938/6792'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-	
-	
-	
-<!-- ECCV2018 -->
-<div class="paper" id="ECCV2018_Spider"><img class="paper" src="papers/ECCV2018/eccv2018_spiderCNN.png" />
-  <div>
-    <p><a><b>SpiderCNN: Deep Learning on Point Sets with Parameterized Convolutional Filters</b></a><br />
-      Yifan Xu*, Tianqi Fan*, <b>Mingye Xu</b>, Long Zeng, and Yu Qiao
-    </p>
-    European Conference on Computer Vision (<b><font color="DarkRed">ECCV</font></b>), 2018 <br />
-    <p>
-	    <a href='https://openaccess.thecvf.com/content_ECCV_2018/papers/Yifan_Xu_SpiderCNN_Deep_Learning_ECCV_2018_paper.pdf'>[PDF]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div>
-
-	
-	
-<!-- <div class="paper" id="ECCV2020_efcn"><img class="paper" src="papers/ECCV2020/efcn.png" />
-  <div>
-    <p><a><b>EfficientFCN: Holistically-guided Decoding for Semantic Segmentation</b></a><br />
-      Jianbo Liu, <u><b>Junjun He</b></u>, Jiawei Zhang, Jimmy Ren, and Hongsheng Li
-    </p>
-    European Conference on Computer Vision (<b><font color="DarkRed">ECCV</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='http://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123710001.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- <div class="paper" id="ECCV2020_cacnet"><img class="paper" src="papers/ECCV2020/cacnet.png" />
-  <div>
-    <p><a><b>Learning to Predict Context-adaptive Convolution for Semantic Segmentation</b></a><br />
-      Jianbo Liu, <u><b>Junjun He</b></u>, Yu Qiao, Jimmy Ren, and Hongsheng Li
-    </p>
-    European Conference on Computer Vision (<b><font color="DarkRed">ECCV</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://arxiv.org/pdf/2004.08222.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- <div class="paper" id="ECCV2020_reconet"><img class="paper" src="papers/ECCV2020/reconet.png" />
-  <div>
-    <p><a><b>Tensor Low-Rank Reconstruction for Semantic Segmentation</b></a><br />
-      Wanli Chen, Xinge Zhu, Ruoqi Sun, <u><b>Junjun He</b></u>, Ruiyu Li, Xiaoyong Shen, and Bei Yu
-    </p>
-    European Conference on Computer Vision (<b><font color="DarkRed">ECCV</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://arxiv.org/pdf/2008.00490.pdf'>[PDF]</a>&nbsp;
-      <a href='https://github.com/CWanli/RecoNet.git'>[Code]</a>&nbsp;
-  </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- MICCAI2020 -->
-<!-- <div class="paper" id="MICCAI2020"><img class="paper" src="papers/MICCAI2020/mia.png" />
-  <div>
-    <p><a><b>MIA-Prognosis: A Deep Learning Framework to Predict Therapy Response</b></a><br />
-      Jiancheng Yang, Jiajun Chen, Kaiming Kuang, Tiancheng Lin, <u><b>Junjun He</b></u>, and Bingbing Ni
-    </p>
-    Medical Image Computing and Computer Assisted Intervention (<b><font color="DarkRed">MICCAI</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-      <!-- <a href='https://arxiv.org/pdf/2008.00490.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='https://github.com/CWanli/RecoNet.git'>[Code]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- ISBI2020 -->
-<!-- <div class="paper" id="ISBI2020_FF"><img class="paper" src="papers/ISBI2020/ff.png" />
-  <div>
-    <p><a><b>Classification of ocular diseases employing attention-based unilateral and bilateral feature weighting and fusion</b></a><br />
-      <u><b>Junjun He</b></u>*, Cheng Li*, Jin Ye*, Shanshan Wang, Yu Qiao, and Lixu Gu
-    </p>International Symposium on Biomedical Imaging(<b><font color="DarkRed">ISBI</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://ieeexplore.ieee.org/document/9098525'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- <div class="paper" id="ISBI2020_SCM"><img class="paper" src="papers/ISBI2020/scm.png" />
-  <div>
-    <p><a><b>Dense correlation network for automatic ocular multi-disease detection with paired color fundus photographs</b></a><br />
-      Cheng Li*, Jin Ye*, <u><b>Junjun He</b></u>*, Shanshan Wang, Yu Qiao, and Lixu Gu
-    </p>International Symposium on Biomedical Imaging(<b><font color="DarkRed">ISBI</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://ieeexplore.ieee.org/document/9098340'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- AAAI2020 -->
-<!-- <div class="paper" id="AAAI2020"><img class="paper" src="papers/AAAI2020/dsnet.png" />
-  <div>
-    <p><a><b>Dynamic Sampling Network for Semantic Segmentation</b></a><br />
-      Bin Fu, <u><b>Junjun He</b></u>, Zhengfu Zhang, and Yu Qiao
-    </p>Association for the Advancement of Artificial Intelligence(<b><font color="DarkRed">AAAI</font></b>), 2020 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://aaai.org/ojs/index.php/AAAI/article/view/6709'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div>
- -->
-<!-- ICCV2019 -->
-<!-- <div class="paper" id="ICCV2019"><img class="paper" src="papers/ICCV2019/dcm.png" />
-  <div>
-    <p><a><b>Dynamic Multi-scale Filters for Semantic Segmentation</b></a><br />
-      <u><b>Junjun He</b></u>, Zhongying Deng, Yu Qiao
-    </p>International Conference on Computer Vision(<b><font color="DarkRed">ICCV</font></b>), 2019 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://openaccess.thecvf.com/content_ICCV_2019/papers/He_Dynamic_Multi-Scale_Filters_for_Semantic_Segmentation_ICCV_2019_paper.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- PRL2019 -->
-<!-- <div class="paper" id="PRL2019"><img class="paper" src="papers/PRL2019/dsadh.png" />
-  <div>
-    <p><a><b>Dual-supervised Attention Network for Deep Cross-modal Hashing</b></a><br />
-      Hanyu Peng, <u><b>Junjun He</b></u>, Shifeng Chen, Yali Wang, and Yu Qiao
-    </p>Pattern Recognition Letters(<b><font color="DarkRed">PRL</font></b>), 2019 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://www.sciencedirect.com/science/article/abs/pii/S0167865519302454'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- CVPR2019 -->
-<!-- <div class="paper" id="CVPR2019"><img class="paper" src="papers/CVPR2019/apcnet.png" />
-  <div>
-    <p><a><b>Adaptive Pyramid Context Network for Semantic Segmentation</b></a><br />
-      <u><b>Junjun He</b></u>, Zhongying Deng, Lei Zhou, Yali Wang, Yu Qiao
-    </p>Conference on Computer Vision and Pattern Recognition(<b><font color="DarkRed">CVPR</font></b>), 2019 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://openaccess.thecvf.com/content_CVPR_2019/papers/He_Adaptive_Pyramid_Context_Network_for_Semantic_Segmentation_CVPR_2019_paper.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- IJCNN2019 -->
-<!-- <div class="paper" id="IJCNN2019"><img class="paper" src="papers/IJCNN2019/bunet.png" />
-  <div>
-    <p><a><b>Prostate Segmentation Using 2D Bridged U-net</b></a><br />
-      Wanli Chen, Yue Zhang, <u><b>Junjun He</b></u>, Yu Qiao, Yifan Chen, Hongjian Shi, Ed X Wu, and Xiaoying Tang
-    </p>International Joint Conference on Neural Networks(<b><font color="DarkRed">IJCNN</font></b>), 2019 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://arxiv.org/pdf/1807.04459.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div> -->
-
-<!-- ACMMM2018 -->
-<!-- <div class="paper" id="ACMMM2018"><img class="paper" src="papers/ACMMM2018/stripnet.png" />
-  <div>
-    <p><a><b>StripNet:Towards Topology Consistent Strip Structure Segmentation</b></a><br />
-      Guoxiang Qu, Wenwei Zhang, Zhe Wang, Xing Dai, Jianping Shi, <u><b>Junjun He</b></u>, Fei Li, Xiulan Zhang, Yu Qiao
-    </p>ACM Multimedia(<b><font color="DarkRed">ACMMM</font></b>), 2018 <br />
-    <p> -->
-      <!-- <b><font color="Green">[Poster]</font></b>&nbsp; -->
-<!--       <a href='https://wang-zhe.me/welcome_files/papers/stripnet-topology-consistent_1xz.pdf'>[PDF]</a>&nbsp; -->
-      <!-- <a href='papers/CVPRW2020/CVPR20_EDLCV_Oral_15min.pdf'>[Slides]</a>&nbsp; -->
-<!--   </div>
-  <div class="spanner"></div>
-</div>
- -->
-<div style="clear:both;">
-<p align="right"><font size="5">Last Updated on 9th December, 2026</a></font></p>
-<!-- <p align="right"><font size="5">Published with <a href='https://pages.github.com/'>GitHub Pages</a></font></p> -->
-</div>
-
-<hr>
-<div id="clustrmaps-widget"></div>
-<!-- <script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=tt&d=3SbcvEtmc7QY9AEk0QS8aX5NjWpb6rfNMsOGTchiXzs"></script> -->
-<!-- <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=pEgSAXmVQBDc2PgERkwX5TazARS5U3_jgXDpxs5Ds8M"></script> -->
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=298&t=n&d=pEgSAXmVQBDc2PgERkwX5TazARS5U3_jgXDpxs5Ds8M&co=17478f&cmo=36b7ff&cmn=ff4b4b'></script>
-	
 </body>
 </html>
